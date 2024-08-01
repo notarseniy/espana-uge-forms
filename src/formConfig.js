@@ -432,6 +432,24 @@ const formConfig = [
     ],
   },
   {
+    titleEn: 'Misc',
+    titleRu: 'Прочее',
+    name: 'misc',
+    fieldGroups: [
+      {
+        name: 'misc',
+        fields: [
+          {
+            name: 'nrc',
+            labelEn: 'NRC',
+            type: 'text',
+            required: false,
+          },
+        ],
+      }
+    ],
+  },
+  {
     titleEn: 'Signature of documents',
     titleRu: 'Подпись документов',
     name: 'fir',
@@ -532,6 +550,13 @@ const formConfig = [
           {
             name: 'reta_letter',
             labelEn: 'RETA Letter',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          {
+            name: 'declaracion_de_entrada',
+            labelEn: 'Declaracion de entrada',
             type: 'checkbox',
             defaultValue: false,
             column: 7
