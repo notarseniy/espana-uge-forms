@@ -466,7 +466,7 @@ const formConfig = [
             type: 'number',
             required: true,
             column: 3,
-            defaultValue: `${MES_ES[(new Date().getMonth())]} test`,
+            defaultValue: `${MES_ES[(new Date().getMonth())]}`,
           },
           {
             name: 'anyo',
@@ -476,7 +476,7 @@ const formConfig = [
             type: 'number',
             required: true,
             column: 3,
-            defaultValue: `${new Date().getFullYear()} test`,
+            defaultValue: `${new Date().getFullYear()}`,
           },
         ],
       },
@@ -499,6 +499,22 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
+          /*
+          {
+            name: 'mi_f',
+            labelEn: 'MI_F',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          {
+            name: 'declaracion_vinculo_familiar',
+            labelEn: 'Declaración vínculo familiar',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          */
           {
             name: 'declaracion_penales',
             labelEn: 'Declaracion de carecer de antecedentes penales',

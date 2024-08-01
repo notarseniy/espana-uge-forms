@@ -6,7 +6,6 @@ import download from 'downloadjs'
 
 import { useFormik } from 'formik'
 
-import { styled } from '@mui/joy/styles';
 import Grid from '@mui/joy/Grid'
 import Typography from '@mui/joy/Typography'
 import FormControl from '@mui/joy/FormControl'
@@ -44,6 +43,7 @@ function App() {
   const form = useFormik({
     initialValues: generateInitialValues(formConfig),
     validationSchema: generateValidationSchema(formConfig),
+    onChange: (event) => { console.log('onChange', event) },
     onSubmit: handleSubmit
   })
 
@@ -57,12 +57,24 @@ function App() {
   */
 
   function generateInitialValues(formConfig) {
-    const initialValues = {}
+    let localValues = null
+
+    try {
+      localValues = JSON.parse(localStorage.getItem('uge-form-values')) || null
+    } catch (err) {
+      console.error('Error parsing local storage values', err)
+    }
+
+    console.log('localValues parsed', localStorage.getItem('uge-form-values'), JSON.parse(localStorage.getItem('uge-form-values')))
+
+    const initialValues = localValues || {}
     formConfig.forEach((section) => {
       section.fieldGroups.forEach((fieldGroup) => {
         fieldGroup.fields.forEach((field) => {
           const fieldName = `${section.name}_${field.name}`;
-          initialValues[fieldName] = field.defaultValue || ''
+          if (!localValues[fieldName]) {
+            initialValues[fieldName] = field.defaultValue || ''
+          }
         })
       })
     })
@@ -202,6 +214,11 @@ function App() {
       />
     ))
   }, [form.errors]);
+
+  async function handleSaveToLocalStorage() {
+    localStorage.setItem('uge-form-values', JSON.stringify(form.values));
+    console.log('Saved to localStorage', localStorage.getItem('uge-form-values'))
+  }
 
   async function handleSubmit() {
     console.log('handleSubmit', form.values);
@@ -411,6 +428,53 @@ function App() {
         },
       }
 
+      if (form.values.settings_declaracion_de_entrada) {
+        const declaracionDeEntradaPdf = await downloadPdf(process.env.PUBLIC_URL + '/files/MI_T.pdf')
+        const declaracionDeEntradaForm = declaracionDeEntradaPdf.getForm()
+  
+        const declaracionDeEntradaFields = {
+          // datos del extranjero/a
+          dex: {
+            passport: declaracionDeEntradaForm.getTextField('DEX_PASA'),
+            nie_1: declaracionDeEntradaForm.getTextField('DEX_NIE1'),
+            nie_2: declaracionDeEntradaForm.getTextField('DEX_NIE_2'),
+            nie_3: declaracionDeEntradaForm.getTextField('DEX_NIE_3'),
+            apellidos: declaracionDeEntradaForm.getTextField('DEX_APE1'),
+            nombre: declaracionDeEntradaForm.getTextField('DEX_NOMBRE'),
+            nac_lugar: declaracionDeEntradaForm.getTextField('DEX_LN'),
+            sexo: declaracionDeEntradaForm.getRadioGroup('DEX_SEXO'),
+            ec: declaracionDeEntradaForm.getRadioGroup('DEX_EC'),
+            nac_dia: declaracionDeEntradaForm.getTextField('DEX_DIA_NAC'),
+            nac_mes: declaracionDeEntradaForm.getTextField('DEX_MES_NAC'),
+            nac_anyo: declaracionDeEntradaForm.getTextField('DEX_ANYO_NAC'),
+            pais: declaracionDeEntradaForm.getTextField('DEX_PAIS'),
+            nacionalidad: declaracionDeEntradaForm.getTextField('DEX_NACION'),
+            padre_nombre: declaracionDeEntradaForm.getTextField('DEX_NP'),
+            madre_nombre: declaracionDeEntradaForm.getTextField('DEX_NM'),
+            address_domicilio: declaracionDeEntradaForm.getTextField('DEX_DOMIC'),
+            address_num: declaracionDeEntradaForm.getTextField('DEX_NUM'),
+            address_piso: declaracionDeEntradaForm.getTextField('DEX_PISO'),
+            address_localidad: declaracionDeEntradaForm.getTextField('DEX_LOCAL'),
+            address_cp: declaracionDeEntradaForm.getTextField('DEX_CP'),
+            address_provincia: declaracionDeEntradaForm.getTextField('DEX_PROV'),
+            address_country: declaracionDeEntradaForm.getTextField('DEX_PAISRES'),
+            phone: declaracionDeEntradaForm.getTextField('DEX_TFNO'),
+            email: declaracionDeEntradaForm.getTextField('DEX_EMAIL'),
+          },
+          fir: {
+            provincia: declaracionDeEntradaForm.getTextField('FIR_PROV'),
+            dia: declaracionDeEntradaForm.getTextField('FIR_DIA'),
+            mes: declaracionDeEntradaForm.getTextField('FIR_MES'),
+            anyo: declaracionDeEntradaForm.getTextField('FIR_ANYO'),
+          },
+        }
+  
+  
+        const pdfBytes = await mitPdf.save()
+  
+        download(pdfBytes, "MI_T.pdf", "application/pdf");
+      }
+
 
       const pdfBytes = await mitPdf.save()
 
@@ -436,9 +500,17 @@ function App() {
         {useMemo(() => generateForm(formConfig, form), [form.errors])}
 
         <Button
-          onClick={() => { console.log('values', form.values) }}
+          onClick={() => {
+            console.log('values', form.values, localStorage.getItem('uge-form-values'))
+          }}
         >
           Check form values
+        </Button>
+        
+        <Button
+          onClick={handleSaveToLocalStorage}
+        >
+          Save to localStorage
         </Button>
 
         <Button
