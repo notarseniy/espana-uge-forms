@@ -87,9 +87,9 @@ function App() {
       section.fieldGroups.forEach((fieldGroup) => {
         fieldGroup.fields.forEach((field) => {
           const fieldName = `${section.name}_${field.name}`;
-          if (field.required) {
-            validationSchema[fieldName] = Yup.string().required('Required field / Обязательное поле');
-          }
+          // if (field.required) {
+            // validationSchema[fieldName] = Yup.string().required('Required field / Обязательное поле');
+          // }
         })
       })
     })
@@ -183,7 +183,10 @@ function App() {
                 name={fieldName}
                 defaultChecked={form.values[fieldName] || ''}
                 label={field.labelEs || field.labelEn}
-                onChange={form.handleChange}
+                onChange={(event, newValue) => {
+                  form.handleChange(event)
+                  form.setFieldValue(fieldName, event.target.checked)
+                }}
               />
             );
           } else {
@@ -223,6 +226,7 @@ function App() {
   async function handleSubmit() {
     console.log('handleSubmit', form.values);
     const combinedApellidos = (`${form.values.dex_apellido_1 || ''} ${form.values.dex_apellido_2 || ''}`).trim();
+    const combinedRepApellidos = (`${form.values.dr_apellido_1 || ''} ${form.values.dr_apellido_2 || ''}`).trim();
     // 'Z0999999H' → ['Z', '0999999', 'H']
     const separatedNIE = form.values.dex_nie.match(/([A-Z])(\d{7})([A-Z])/)
 
@@ -484,9 +488,9 @@ function App() {
       // mitFields.taSub.select(form.values.taSub)
 
       mitFields.dex.passport.setText(form.values.dex_passport)
-      mitFields.dex.nie_1.setText(separatedNIE[0])
-      mitFields.dex.nie_2.setText(separatedNIE[1])
-      mitFields.dex.nie_3.setText(separatedNIE[2])
+      mitFields.dex.nie_1.setText(separatedNIE && separatedNIE[0] || '')
+      mitFields.dex.nie_2.setText(separatedNIE && separatedNIE[1] || '')
+      mitFields.dex.nie_3.setText(separatedNIE && separatedNIE[2] || '')
       mitFields.dex.apellidos.setText(combinedApellidos)
       mitFields.dex.nombre.setText(form.values.dex_nombre)
       mitFields.dex.nac_lugar.setText(form.values.dex_nac_lugar)
@@ -524,7 +528,7 @@ function App() {
       mitFields.dee.email.setText(form.values.dee_email)
       */
 
-      mitFields.dr.apellidos.setText(form.values.dr_apellidos)
+      mitFields.dr.apellidos.setText(combinedRepApellidos)
       mitFields.dr.nombre.setText(form.values.dr_nombre)
       mitFields.dr.nie.setText(form.values.dr_nie)
       mitFields.dr.phone.setText(form.values.dr_phone)
@@ -577,7 +581,7 @@ function App() {
           mes: declaracionDeEntradaForm.getTextField('DE_MES'),
           anyo: declaracionDeEntradaForm.getTextField('DE_ANYO'),
           pais: declaracionDeEntradaForm.getTextField('DE_PAIS'),
-          motivo: declaracionDeEntradaForm.getTextField('DE_MOTIVO'),
+          motivo: declaracionDeEntradaForm.getTextField('DE_MOTIVO1'),
           motivo2: declaracionDeEntradaForm.getTextField('DE_MOTIVO2'),
           time: declaracionDeEntradaForm.getTextField('DE_TIME'),
         },
