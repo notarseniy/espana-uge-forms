@@ -273,7 +273,10 @@ function App() {
 
       declaracionPenalesFields.fir.provincia.setText(form.values.fir_provincia)
       declaracionPenalesFields.fir.dia.setText(form.values.fir_dia)
-      declaracionPenalesFields.fir.mes.setText(form.values.fir_mes)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      declaracionPenalesFields.fir.mes.setText(firMonthFormatted)
       declaracionPenalesFields.fir.anyo.setText(form.values.fir_anyo)
 
       const pdfBytes = await declaracionPenalesPdf.save()
@@ -375,7 +378,10 @@ function App() {
 
       designacionDeRepresentanteFields.fir.provincia.setText(form.values.fir_provincia)
       designacionDeRepresentanteFields.fir.dia.setText(form.values.fir_dia)
-      designacionDeRepresentanteFields.fir.mes.setText(form.values.fir_mes)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      designacionDeRepresentanteFields.fir.mes.setText(firMonthFormatted)
       designacionDeRepresentanteFields.fir.anyo.setText(form.values.fir_anyo)
 
       const pdfBytes = await designacionDeRepresentantePdf.save()
@@ -403,7 +409,10 @@ function App() {
 
       retaLetterFields.fir.provincia.setText(form.values.fir_provincia)
       retaLetterFields.fir.dia.setText(form.values.fir_dia)
-      retaLetterFields.fir.mes.setText(form.values.fir_mes)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      retaLetterFields.fir.mes.setText(firMonthFormatted)
       retaLetterFields.fir.anyo.setText(form.values.fir_anyo)
 
       const pdfBytes = await retaLetterPdf.save()
@@ -538,7 +547,10 @@ function App() {
 
       mitFields.fir.provincia.setText(form.values.fir_provincia)
       mitFields.fir.dia.setText(form.values.fir_dia)
-      mitFields.fir.mes.setText(form.values.fir_mes)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      mitFields.fir.mes.setText(firMonthFormatted)
       mitFields.fir.anyo.setText(form.values.fir_anyo)
 
       const pdfBytes = await mitPdf.save()
@@ -626,7 +638,10 @@ function App() {
 
       declaracionDeEntradaFields.fir.provincia.setText(form.values.fir_provincia)
       declaracionDeEntradaFields.fir.dia.setText(form.values.fir_dia)
-      declaracionDeEntradaFields.fir.mes.setText(form.values.fir_mes)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      declaracionDeEntradaFields.fir.mes.setText(firMonthFormatted)
       declaracionDeEntradaFields.fir.anyo.setText(form.values.fir_anyo)
 
       const pdfBytes = await declaracionDeEntradaPdf.save()

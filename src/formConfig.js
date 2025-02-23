@@ -517,22 +517,6 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
-          /*
-          {
-            name: 'mi_f',
-            labelEn: 'MI_F',
-            type: 'checkbox',
-            defaultValue: false,
-            column: 7
-          },
-          {
-            name: 'declaracion_vinculo_familiar',
-            labelEn: 'Declaración vínculo familiar',
-            type: 'checkbox',
-            defaultValue: false,
-            column: 7
-          },
-          */
           {
             name: 'declaracion_penales',
             labelEn: 'Declaracion de carecer de antecedentes penales',
@@ -561,6 +545,43 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
+          /*
+          {
+            name: 'mi_f',
+            labelEn: 'MI_F',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          {
+            name: 'declaracion_vinculo_familiar',
+            labelEn: 'Declaración vínculo familiar',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          {
+            name: 'declaracion_penales_familiar',
+            labelEn: 'Declaracion de carecer de antecedentes penales (familiar)',
+            type: 'checkbox',
+            defaultValue: true,
+            column: 7
+          },
+          {
+            name: 'designacion_de_representante (familiar)',
+            labelEn: 'Designacion de representante',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          {
+            name: 'declaracion_de_entrada_familiar',
+            labelEn: 'Declaracion de entrada (familiar)',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
+          */
         ],
       },
     ],
