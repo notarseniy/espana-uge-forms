@@ -72,7 +72,7 @@ function App() {
       section.fieldGroups.forEach((fieldGroup) => {
         fieldGroup.fields.forEach((field) => {
           const fieldName = `${section.name}_${field.name}`;
-          if (!localValues[fieldName]) {
+          if (!initialValues[fieldName]) {
             initialValues[fieldName] = field.defaultValue || ''
           }
         })
