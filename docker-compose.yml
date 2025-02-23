@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    # Optional: if you need environment variables
+    # environment:
+    #   - REACT_APP_API_URL=http://api.example.com
+    # Optional: if you need volumes for persistent data
+    # volumes:
+    #   - ./nginx
