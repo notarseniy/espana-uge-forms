@@ -619,6 +619,13 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
+          {
+            name: 'ex_17',
+            labelEn: 'EX-17',
+            type: 'checkbox',
+            defaultValue: false,
+            column: 7
+          },
           /*
           {
             name: 'declaracion_vinculo_familiar',

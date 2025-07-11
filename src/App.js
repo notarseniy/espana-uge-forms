@@ -561,139 +561,139 @@ function App() {
     }
 
     if (form.values.settings_mi_f) {
-      const mitPdf = await downloadPdf(process.env.PUBLIC_URL + '/files/MI_F.pdf')
-      const mitForm = mitPdf.getForm()
+      const mifPdf = await downloadPdf(process.env.PUBLIC_URL + '/files/MI_F.pdf')
+      const mifForm = mifPdf.getForm()
 
-      const mitFields = {
+      const mifFields = {
         // solicitud de autorización de residencia
-        // sa: mitForm.getCheckbox('SA_FPAC'),
+        // sa: mifForm.getCheckbox('SA_FPAC'),
         // tipo de autorización
-        ta: mitForm.getRadioGroup('TA'),
-        taSub: mitForm.getRadioGroup('TA_SUB'),
+        ta: mifForm.getRadioGroup('TA'),
+        taSub: mifForm.getRadioGroup('TA_SUB'),
         // datos del extranjero/a
         dex: {
-          passport: mitForm.getTextField('DEX_PASA'),
-          nie_1: mitForm.getTextField('DEX_NIE1'),
-          nie_2: mitForm.getTextField('DEX_NIE_2'),
-          nie_3: mitForm.getTextField('DEX_NIE_3'),
-          apellidos: mitForm.getTextField('DEX_APE1'),
-          nombre: mitForm.getTextField('DEX_NOMBRE'),
-          nac_lugar: mitForm.getTextField('DEX_LN'),
-          sexo: mitForm.getRadioGroup('DEX_SEXO'),
-          ec: mitForm.getRadioGroup('DEX_EC'),
-          nac_dia: mitForm.getTextField('DEX_DIA_NAC'),
-          nac_mes: mitForm.getTextField('DEX_MES_NAC'),
-          nac_anyo: mitForm.getTextField('DEX_ANYO_NAC'),
-          pais: mitForm.getTextField('DEX_PAIS'),
-          nacionalidad: mitForm.getTextField('DEX_NACION'),
-          padre_nombre: mitForm.getTextField('DEX_NP'),
-          madre_nombre: mitForm.getTextField('DEX_NM'),
-          address_domicilio: mitForm.getTextField('DEX_DOMIC'),
-          address_num: mitForm.getTextField('DEX_NUM'),
-          address_piso: mitForm.getTextField('DEX_PISO'),
-          address_localidad: mitForm.getTextField('DEX_LOCAL'),
-          address_cp: mitForm.getTextField('DEX_CP'),
-          address_provincia: mitForm.getTextField('DEX_PROV'),
-          address_country: mitForm.getTextField('DEX_PAISRES'),
-          phone: mitForm.getTextField('DEX_TFNO'),
-          email: mitForm.getTextField('DEX_EMAIL'),
+          passport: mifForm.getTextField('DEX_PASA'),
+          nie_1: mifForm.getTextField('DEX_NIE1'),
+          nie_2: mifForm.getTextField('DEX_NIE_2'),
+          nie_3: mifForm.getTextField('DEX_NIE_3'),
+          apellidos: mifForm.getTextField('DEX_APE1'),
+          nombre: mifForm.getTextField('DEX_NOMBRE'),
+          nac_lugar: mifForm.getTextField('DEX_LN'),
+          sexo: mifForm.getRadioGroup('DEX_SEXO'),
+          ec: mifForm.getRadioGroup('DEX_EC'),
+          nac_dia: mifForm.getTextField('DEX_DIA_NAC'),
+          nac_mes: mifForm.getTextField('DEX_MES_NAC'),
+          nac_anyo: mifForm.getTextField('DEX_ANYO_NAC'),
+          pais: mifForm.getTextField('DEX_PAIS'),
+          nacionalidad: mifForm.getTextField('DEX_NACION'),
+          padre_nombre: mifForm.getTextField('DEX_NP'),
+          madre_nombre: mifForm.getTextField('DEX_NM'),
+          address_domicilio: mifForm.getTextField('DEX_DOMIC'),
+          address_num: mifForm.getTextField('DEX_NUM'),
+          address_piso: mifForm.getTextField('DEX_PISO'),
+          address_localidad: mifForm.getTextField('DEX_LOCAL'),
+          address_cp: mifForm.getTextField('DEX_CP'),
+          address_provincia: mifForm.getTextField('DEX_PROV'),
+          address_country: mifForm.getTextField('DEX_PAISRES'),
+          phone: mifForm.getTextField('DEX_TFNO'),
+          email: mifForm.getTextField('DEX_EMAIL'),
         },
         dfd: {
-          numreg: mitForm.getTextField('DFD_NUMREG'),
-          passport: mitForm.getTextField('DFD_PASA'),
-          nie_1: mitForm.getTextField('DFD_NIE_1'),
-          nie_2: mitForm.getTextField('DFD_NIE_2'),
-          nie_3: mitForm.getTextField('DFD_NIE_3'),
-          apellidos: mitForm.getTextField('DFD_APE1'),
-          nombre: mitForm.getTextField('DFD_NOMBRE'),
+          numreg: mifForm.getTextField('DFD_NUMREG'),
+          passport: mifForm.getTextField('DFD_PASA'),
+          nie_1: mifForm.getTextField('DFD_NIE_1'),
+          nie_2: mifForm.getTextField('DFD_NIE_2'),
+          nie_3: mifForm.getTextField('DFD_NIE_3'),
+          apellidos: mifForm.getTextField('DFD_APE1'),
+          nombre: mifForm.getTextField('DFD_NOMBRE'),
         },
         dr: {
-          apellidos: mitForm.getTextField('DR_APELLIDOS'),
-          nombre: mitForm.getTextField('DR_NOMBRE'),
-          nie: mitForm.getTextField('DR_DNI'),
-          phone: mitForm.getTextField('DR_TFNO'),
-          email: mitForm.getTextField('DR_EMAIL'),
+          apellidos: mifForm.getTextField('DR_APELLIDOS'),
+          nombre: mifForm.getTextField('DR_NOMBRE'),
+          nie: mifForm.getTextField('DR_DNI'),
+          phone: mifForm.getTextField('DR_TFNO'),
+          email: mifForm.getTextField('DR_EMAIL'),
         },
-        nrc: mitForm.getTextField('NRC_FAMILIAR'),
+        nrc: mifForm.getTextField('NRC_FAMILIAR'),
         fir: {
-          provincia: mitForm.getTextField('FIR_PROV'),
-          dia: mitForm.getTextField('FIR_DIA'),
-          mes: mitForm.getTextField('FIR_MES'),
-          anyo: mitForm.getTextField('FIR_ANYO'),
+          provincia: mifForm.getTextField('FIR_PROV'),
+          dia: mifForm.getTextField('FIR_DIA'),
+          mes: mifForm.getTextField('FIR_MES'),
+          anyo: mifForm.getTextField('FIR_ANYO'),
         },
       }
 
-      // mitFields.sa.select(form.values.sa)
-      // mitFields.saSub.select(form.values.saSub)
-      // mitFields.ta.select(form.values.ta)
-      // mitFields.taSub.select(form.values.taSub)
+      // mifFields.sa.select(form.values.sa)
+      // mifFields.saSub.select(form.values.saSub)
+      // mifFields.ta.select(form.values.ta)
+      // mifFields.taSub.select(form.values.taSub)
 
-      mitFields.dex.passport.setText(form.values.dex_passport)
-      mitFields.dex.nie_1.setText(separatedNIE && separatedNIE[1] || '')
-      mitFields.dex.nie_2.setText(separatedNIE && separatedNIE[2] || '')
-      mitFields.dex.nie_3.setText(separatedNIE && separatedNIE[3] || '')
-      mitFields.dex.apellidos.setText(combinedApellidos)
-      mitFields.dex.nombre.setText(form.values.dex_nombre)
-      mitFields.dex.nac_lugar.setText(form.values.dex_nac_lugar)
-      mitFields.dex.sexo.select(form.values.dex_sexo)
-      mitFields.dex.ec.select(form.values.dex_ec)
-      mitFields.dex.nac_dia.setText(form.values.dex_nac_dia)
-      mitFields.dex.nac_mes.setText(form.values.dex_nac_mes)
-      mitFields.dex.nac_anyo.setText(form.values.dex_nac_anyo)
-      mitFields.dex.pais.setText(form.values.dex_pais)
-      mitFields.dex.nacionalidad.setText(form.values.dex_nacionalidad)
-      mitFields.dex.padre_nombre.setText(form.values.dex_padre_nombre)
-      mitFields.dex.madre_nombre.setText(form.values.dex_madre_nombre)
-      mitFields.dex.address_domicilio.setText(form.values.dex_address_domicilio)
-      mitFields.dex.address_num.setText(form.values.dex_address_num)
-      mitFields.dex.address_piso.setText(form.values.dex_address_piso)
-      mitFields.dex.address_localidad.setText(form.values.dex_address_localidad)
-      mitFields.dex.address_cp.setText(form.values.dex_address_cp)
-      mitFields.dex.address_provincia.setText(form.values.dex_address_provincia)
-      mitFields.dex.address_country.setText(form.values.dex_address_country)
-      mitFields.dex.phone.setText(form.values.dex_phone)
-      mitFields.dex.email.setText(form.values.dex_email)
+      mifFields.dex.passport.setText(form.values.dex_passport)
+      mifFields.dex.nie_1.setText(separatedNIE && separatedNIE[1] || '')
+      mifFields.dex.nie_2.setText(separatedNIE && separatedNIE[2] || '')
+      mifFields.dex.nie_3.setText(separatedNIE && separatedNIE[3] || '')
+      mifFields.dex.apellidos.setText(combinedApellidos)
+      mifFields.dex.nombre.setText(form.values.dex_nombre)
+      mifFields.dex.nac_lugar.setText(form.values.dex_nac_lugar)
+      mifFields.dex.sexo.select(form.values.dex_sexo)
+      mifFields.dex.ec.select(form.values.dex_ec)
+      mifFields.dex.nac_dia.setText(form.values.dex_nac_dia)
+      mifFields.dex.nac_mes.setText(form.values.dex_nac_mes)
+      mifFields.dex.nac_anyo.setText(form.values.dex_nac_anyo)
+      mifFields.dex.pais.setText(form.values.dex_pais)
+      mifFields.dex.nacionalidad.setText(form.values.dex_nacionalidad)
+      mifFields.dex.padre_nombre.setText(form.values.dex_padre_nombre)
+      mifFields.dex.madre_nombre.setText(form.values.dex_madre_nombre)
+      mifFields.dex.address_domicilio.setText(form.values.dex_address_domicilio)
+      mifFields.dex.address_num.setText(form.values.dex_address_num)
+      mifFields.dex.address_piso.setText(form.values.dex_address_piso)
+      mifFields.dex.address_localidad.setText(form.values.dex_address_localidad)
+      mifFields.dex.address_cp.setText(form.values.dex_address_cp)
+      mifFields.dex.address_provincia.setText(form.values.dex_address_provincia)
+      mifFields.dex.address_country.setText(form.values.dex_address_country)
+      mifFields.dex.phone.setText(form.values.dex_phone)
+      mifFields.dex.email.setText(form.values.dex_email)
 
       /*
-      mitFields.dee.nombreRazonSocial.setText(form.values.dee_nombre_razon_social)
-      mitFields.dee.dni.setText(form.values.dee_dni)
-      mitFields.dee.actividad.setText(form.values.dee_actividad)
-      mitFields.dee.ocupacion.setText(form.values.dee_ocupacion)
-      mitFields.dee.address_domicilio.setText(form.values.dee_address_domicilio)
-      mitFields.dee.address_num.setText(form.values.dee_address_num)
-      mitFields.dee.address_piso.setText(form.values.dee_address_piso)
-      mitFields.dee.address_localidad.setText(form.values.dee_address_localidad)
-      mitFields.dee.address_cp.setText(form.values.dee_address_cp)
-      mitFields.dee.address_provincia.setText(form.values.dee_address_provincia)
-      mitFields.dee.phone.setText(form.values.dee_phone)
-      mitFields.dee.email.setText(form.values.dee_email)
+      mifFields.dee.nombreRazonSocial.setText(form.values.dee_nombre_razon_social)
+      mifFields.dee.dni.setText(form.values.dee_dni)
+      mifFields.dee.actividad.setText(form.values.dee_actividad)
+      mifFields.dee.ocupacion.setText(form.values.dee_ocupacion)
+      mifFields.dee.address_domicilio.setText(form.values.dee_address_domicilio)
+      mifFields.dee.address_num.setText(form.values.dee_address_num)
+      mifFields.dee.address_piso.setText(form.values.dee_address_piso)
+      mifFields.dee.address_localidad.setText(form.values.dee_address_localidad)
+      mifFields.dee.address_cp.setText(form.values.dee_address_cp)
+      mifFields.dee.address_provincia.setText(form.values.dee_address_provincia)
+      mifFields.dee.phone.setText(form.values.dee_phone)
+      mifFields.dee.email.setText(form.values.dee_email)
       */
 
-      mitFields.dfd.numreg.setText(form.values.dfd_numreg)
-      mitFields.dfd.passport.setText(form.values.dfd_passport)
-      mitFields.dfd.nie_1.setText(separatedNIETitular && separatedNIETitular[1] || '')
-      mitFields.dfd.nie_2.setText(separatedNIETitular && separatedNIETitular[2] || '')
-      mitFields.dfd.nie_3.setText(separatedNIETitular && separatedNIETitular[3] || '')
-      mitFields.dfd.apellidos.setText(combinedDfdApellidos)
-      mitFields.dfd.nombre.setText(form.values.dfd_nombre)
+      mifFields.dfd.numreg.setText(form.values.dfd_numreg)
+      mifFields.dfd.passport.setText(form.values.dfd_passport)
+      mifFields.dfd.nie_1.setText(separatedNIETitular && separatedNIETitular[1] || '')
+      mifFields.dfd.nie_2.setText(separatedNIETitular && separatedNIETitular[2] || '')
+      mifFields.dfd.nie_3.setText(separatedNIETitular && separatedNIETitular[3] || '')
+      mifFields.dfd.apellidos.setText(combinedDfdApellidos)
+      mifFields.dfd.nombre.setText(form.values.dfd_nombre)
 
-      mitFields.dr.apellidos.setText(combinedRepApellidos)
-      mitFields.dr.nombre.setText(form.values.dr_nombre)
-      mitFields.dr.nie.setText(form.values.dr_nie)
-      mitFields.dr.phone.setText(form.values.dr_phone)
-      mitFields.dr.email.setText(form.values.dr_email)
+      mifFields.dr.apellidos.setText(combinedRepApellidos)
+      mifFields.dr.nombre.setText(form.values.dr_nombre)
+      mifFields.dr.nie.setText(form.values.dr_nie)
+      mifFields.dr.phone.setText(form.values.dr_phone)
+      mifFields.dr.email.setText(form.values.dr_email)
 
-      mitFields.nrc.setText(form.values.misc_nrc)
+      mifFields.nrc.setText(form.values.misc_nrc)
 
-      mitFields.fir.provincia.setText(form.values.fir_provincia)
-      mitFields.fir.dia.setText(form.values.fir_dia)
+      mifFields.fir.provincia.setText(form.values.fir_provincia)
+      mifFields.fir.dia.setText(form.values.fir_dia)
       const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
         new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
       ) : form.values.fir_mes;
-      mitFields.fir.mes.setText(firMonthFormatted)
-      mitFields.fir.anyo.setText(form.values.fir_anyo)
+      mifFields.fir.mes.setText(firMonthFormatted)
+      mifFields.fir.anyo.setText(form.values.fir_anyo)
 
-      const pdfBytes = await mitPdf.save()
+      const pdfBytes = await mifPdf.save()
 
       download(pdfBytes, "MI_F.pdf", "application/pdf");
     }
@@ -787,6 +787,92 @@ function App() {
       const pdfBytes = await declaracionDeEntradaPdf.save()
 
       download(pdfBytes, "DECLARACION_DE_ENTRADA.pdf", "application/pdf");
+    }
+
+    if (form.values.settings_ex_17) {
+      const ex17Pdf = await downloadPdf(process.env.PUBLIC_URL + '/files/EX-17.pdf')
+      const ex17Form = ex17Pdf.getForm()
+
+      const ex17Fields = {
+        // datos del extranjero/a
+        dex: {
+          passport: ex17Form.getTextField('DEX_PASA'),
+          nie_1: ex17Form.getTextField('DEX_NIE1'),
+          nie_2: ex17Form.getTextField('DEX_NIE_2'),
+          nie_3: ex17Form.getTextField('DEX_NIE_3'),
+          apellidos: ex17Form.getTextField('DEX_APE1'),
+          nombre: ex17Form.getTextField('DEX_NOMBRE'),
+          nac_lugar: ex17Form.getTextField('DEX_LN'),
+          sexo: ex17Form.getRadioGroup('DEX_SEXO'),
+          ec: ex17Form.getRadioGroup('DEX_EC'),
+          nac_dia: ex17Form.getTextField('DEX_DIA_NAC'),
+          nac_mes: ex17Form.getTextField('DEX_MES_NAC'),
+          nac_anyo: ex17Form.getTextField('DEX_ANYO_NAC'),
+          pais: ex17Form.getTextField('DEX_PAIS'),
+          nacionalidad: ex17Form.getTextField('DEX_NACION'),
+          padre_nombre: ex17Form.getTextField('DEX_NP'),
+          madre_nombre: ex17Form.getTextField('DEX_NM'),
+          address_domicilio: ex17Form.getTextField('DEX_DOMIC'),
+          address_num: ex17Form.getTextField('DEX_NUM'),
+          address_piso: ex17Form.getTextField('DEX_PISO'),
+          address_localidad: ex17Form.getTextField('DEX_LOCAL'),
+          address_cp: ex17Form.getTextField('DEX_CP'),
+          address_provincia: ex17Form.getTextField('DEX_PROV'),
+          phone: ex17Form.getTextField('DEX_TFNO'),
+          email: ex17Form.getTextField('DEX_EMAIL'),
+          nombre_apellidos: ex17Form.getTextField('DEX_NOM_APE'),
+        },
+        fir: {
+          provincia: ex17Form.getTextField('FIR_PROV'),
+          dia: ex17Form.getTextField('FIR_DIA'),
+          mes: ex17Form.getTextField('FIR_MES'),
+          anyo: ex17Form.getTextField('FIR_ANYO'),
+        },
+      }
+
+      // mitFields.sa.select(form.values.sa)
+      // mitFields.saSub.select(form.values.saSub)
+      // mitFields.ta.select(form.values.ta)
+      // mitFields.taSub.select(form.values.taSub)
+
+      ex17Fields.dex.passport.setText(form.values.dex_passport)
+      ex17Fields.dex.nie_1.setText(separatedNIE && separatedNIE[0] || '')
+      ex17Fields.dex.nie_2.setText(separatedNIE && separatedNIE[1] || '')
+      ex17Fields.dex.nie_3.setText(separatedNIE && separatedNIE[2] || '')
+      ex17Fields.dex.apellidos.setText(combinedApellidos)
+      ex17Fields.dex.nombre.setText(form.values.dex_nombre)
+      ex17Fields.dex.nac_lugar.setText(form.values.dex_nac_lugar)
+      ex17Fields.dex.sexo.select(form.values.dex_sexo)
+      ex17Fields.dex.ec.select(form.values.dex_ec)
+      ex17Fields.dex.nac_dia.setText(form.values.dex_nac_dia)
+      ex17Fields.dex.nac_mes.setText(form.values.dex_nac_mes)
+      ex17Fields.dex.nac_anyo.setText(form.values.dex_nac_anyo)
+      ex17Fields.dex.pais.setText(form.values.dex_pais)
+      ex17Fields.dex.nacionalidad.setText(form.values.dex_nacionalidad)
+      ex17Fields.dex.padre_nombre.setText(form.values.dex_padre_nombre)
+      ex17Fields.dex.madre_nombre.setText(form.values.dex_madre_nombre)
+      ex17Fields.dex.address_domicilio.setText(form.values.dex_address_domicilio)
+      ex17Fields.dex.address_num.setText(form.values.dex_address_num)
+      ex17Fields.dex.address_piso.setText(form.values.dex_address_piso)
+      ex17Fields.dex.address_localidad.setText(form.values.dex_address_localidad)
+      ex17Fields.dex.address_cp.setText(form.values.dex_address_cp)
+      ex17Fields.dex.address_provincia.setText(form.values.dex_address_provincia)
+      ex17Fields.dex.phone.setText(form.values.dex_phone)
+      ex17Fields.dex.email.setText(form.values.dex_email)
+
+      ex17Fields.dex.nombre_apellidos.setText(`${form.values.dex_nombre} ${combinedApellidos}`)
+
+      ex17Fields.fir.provincia.setText(form.values.fir_provincia)
+      ex17Fields.fir.dia.setText(form.values.fir_dia)
+      const firMonthFormatted = (parseInt(form.values.fir_mes)) ? (
+        new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date(2024, form.values.fir_mes - 1))
+      ) : form.values.fir_mes;
+      ex17Fields.fir.mes.setText(firMonthFormatted)
+      ex17Fields.fir.anyo.setText(form.values.fir_anyo)
+
+      const pdfBytes = await ex17Pdf.save()
+
+      download(pdfBytes, "EX_17.pdf", "application/pdf");
     }
   }
 
