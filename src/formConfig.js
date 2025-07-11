@@ -15,9 +15,9 @@ const MES_ES = [
 
 const formConfig = [
   {
-    prefixTitle: 'Titular',
+    prefixTitle: 'Titular/Familiar',
     titleEn: 'Applicant data',
-    titleRu: 'Данные заявителя',
+    titleRu: 'Данные заявителя (фамиляра)',
     name: 'dex',
     fieldGroups: [
       {
@@ -449,6 +449,73 @@ const formConfig = [
       }
     ],
   },
+
+  {
+    prefixTitle: 'При заполнении данных титуляра',
+    titleEn: 'Applicant data',
+    titleRu: 'Данные основного заявителя',
+    name: 'dfd',
+    fieldGroups: [
+      {
+        titleRu: 'Персональные данные',
+        titleEn: 'Personal data',
+        fields: [
+          {
+            name: 'numreg',
+            labelEn: 'Number of application',
+            labelRu: 'Номер заявки',
+            labelEs: 'Número de solicitud (REGAGE...)',
+            type: 'text',
+            required: true,
+            column: 6
+          },
+          {
+            name: 'nombre',
+            labelEn: 'Name',
+            labelRu: 'Имя',
+            labelEs: 'Nombre',
+            type: 'text',
+            required: true,
+            column: 4
+          },
+          {
+            name: 'apellido_1',
+            labelEn: 'Surname',
+            labelRu: 'Фамилия',
+            labelEs: 'Apellido',
+            type: 'text',
+            required: true,
+            column: 4
+          },
+          {
+            name: 'apellido_2',
+            labelEn: '2-nd surname',
+            labelRu: '2-я фамилия',
+            labelEs: 'Apellido 2',
+            type: 'text',
+            required: false,
+            column: 6
+          },
+          {
+            name: 'passport',
+            labelEn: 'Passport num.',
+            labelRu: 'Номер паспорта',
+            labelEs: 'Pasaporte',
+            type: 'text',
+            required: true,
+            column: 4
+          },
+          {
+            name: 'nie',
+            labelEn: 'NIE',
+            type: 'text',
+            required: false,
+            column: 4
+          },
+        ],
+      },
+    ],
+  },
   {
     titleEn: 'Signature of documents',
     titleRu: 'Подпись документов',
@@ -545,7 +612,6 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
-          /*
           {
             name: 'mi_f',
             labelEn: 'MI_F',
@@ -553,6 +619,7 @@ const formConfig = [
             defaultValue: false,
             column: 7
           },
+          /*
           {
             name: 'declaracion_vinculo_familiar',
             labelEn: 'Declaración vínculo familiar',
