@@ -7,3 +7,6 @@
 - mi_t
 - declaracion de entrada
 - todo: mi_f
+- 
+
+updated
